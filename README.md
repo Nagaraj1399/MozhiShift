@@ -10,7 +10,15 @@
 | 7 variable mismatches in nonempty messages | 1 verified Spanish proposal, 6 Sinhala messages for human review |
 | 2,968 missing and 8,628 blank entries | Tracked as English fallbacks, separate from mismatches |
 
-No upstream writes or merges. The checked-in evidence covers one short live batch. A qualifying overnight run needs separate timestamped evidence.
+## Overnight results · 22–23 December 2026
+
+MozhiShift ran unattended for **6 hours and 5 minutes** from 20:44:49 to 02:49:50 IST. The editor completed all 19 handoffs across 56 locales with zero restarts and zero editor failures. No changes were pushed upstream or merged.
+
+[Full timestamped log](evidence/dec22-live/shift.jsonl) · [Round-by-round results](evidence/dec22-live/README.md) · [Morning report](evidence/dec22-live/morning.html) · [Recovery test in the demo](evidence/dec22-live/demo-recovery.jsonl)
+
+The input catalogs stayed unchanged. Omega reused the [validated batch](evidence/dec22-live/events.jsonl) while the editor [ranked a different group of locales](evidence/dec22-live/priorities.json) each round. Download the HTML report and open it locally to inspect the Spanish proposal and six translator decisions.
+
+The SonarQube check returned HOLD twice. Round 1 received HTTP 404 and round 8 could not reach the service. The remaining 17 checks passed, including the final one. The [current main analysis](https://sonarcloud.io/project/overview?id=Nagaraj1399_MozhiShift) can change after subsequent commits. The log preserves the exact revisions checked during the shift.
 
 ## Run from a clean checkout
 

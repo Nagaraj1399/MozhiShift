@@ -1,0 +1,939 @@
+[
+  {
+    "round": 1,
+    "time": "2026-12-22T15:15:24.511Z",
+    "files": [
+      "ar-SA.json",
+      "hu-HU.json",
+      "pl-PL.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "ar-SA.json",
+          "hu-HU.json",
+          "pl-PL.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "ar-SA.json",
+          "hu-HU.json",
+          "pl-PL.json"
+        ]
+      },
+      {
+        "id": 9,
+        "key": "imageExportDialog.stopPng.message",
+        "files": [
+          "ar-SA.json",
+          "hu-HU.json",
+          "pl-PL.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "339210474763a8dd3c07d31b26578861bd5d3e0d",
+      "branch": "main",
+      "decision": "HOLD",
+      "reason": "SonarQube HTTP 404"
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 2,
+    "time": "2026-12-22T15:35:34.494Z",
+    "files": [
+      "az-AZ.json",
+      "id-ID.json",
+      "pt-BR.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "az-AZ.json",
+          "id-ID.json",
+          "pt-BR.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "az-AZ.json",
+          "id-ID.json",
+          "pt-BR.json"
+        ]
+      },
+      {
+        "id": 18,
+        "key": "imageExportDialog.largePng.overLimit",
+        "files": [
+          "az-AZ.json",
+          "id-ID.json",
+          "pt-BR.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 3,
+    "time": "2026-12-22T15:55:45.080Z",
+    "files": [
+      "bg-BG.json",
+      "it-IT.json",
+      "pt-PT.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "bg-BG.json",
+          "it-IT.json",
+          "pt-PT.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "bg-BG.json",
+          "it-IT.json",
+          "pt-PT.json"
+        ]
+      },
+      {
+        "id": 9,
+        "key": "imageExportDialog.stopPng.message",
+        "files": [
+          "bg-BG.json",
+          "it-IT.json",
+          "pt-PT.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 4,
+    "time": "2026-12-22T16:15:57.645Z",
+    "files": [
+      "bn-BD.json",
+      "ja-JP.json",
+      "ro-RO.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "bn-BD.json",
+          "ja-JP.json",
+          "ro-RO.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "bn-BD.json",
+          "ja-JP.json",
+          "ro-RO.json"
+        ]
+      },
+      {
+        "id": 9,
+        "key": "imageExportDialog.stopPng.message",
+        "files": [
+          "bn-BD.json",
+          "ja-JP.json",
+          "ro-RO.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 5,
+    "time": "2026-12-22T16:36:09.054Z",
+    "files": [
+      "bn-IN.json",
+      "kaa.json",
+      "ru-RU.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "bn-IN.json",
+          "kaa.json",
+          "ru-RU.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "bn-IN.json",
+          "kaa.json",
+          "ru-RU.json"
+        ]
+      },
+      {
+        "id": 29,
+        "key": "alerts.collabOfflineWarning",
+        "files": [
+          "bn-IN.json",
+          "kaa.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 6,
+    "time": "2026-12-22T16:56:25.314Z",
+    "files": [
+      "ca-ES.json",
+      "kab-KAB.json",
+      "si-LK.json"
+    ],
+    "priorities": [
+      {
+        "id": 2,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "ca-ES.json",
+          "kab-KAB.json",
+          "si-LK.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.saveFileError",
+        "files": [
+          "ca-ES.json",
+          "kab-KAB.json",
+          "si-LK.json"
+        ]
+      },
+      {
+        "id": 10,
+        "key": "imageExportDialog.stopPng.message",
+        "files": [
+          "ca-ES.json",
+          "kab-KAB.json",
+          "si-LK.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 7,
+    "time": "2026-12-22T17:16:43.847Z",
+    "files": [
+      "cs-CZ.json",
+      "kk-KZ.json",
+      "sk-SK.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "cs-CZ.json",
+          "kk-KZ.json",
+          "sk-SK.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "cs-CZ.json",
+          "kk-KZ.json",
+          "sk-SK.json"
+        ]
+      },
+      {
+        "id": 9,
+        "key": "imageExportDialog.stopPng.message",
+        "files": [
+          "cs-CZ.json",
+          "kk-KZ.json",
+          "sk-SK.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 8,
+    "time": "2026-12-22T17:37:10.826Z",
+    "files": [
+      "da-DK.json",
+      "km-KH.json",
+      "sl-SI.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "da-DK.json",
+          "km-KH.json",
+          "sl-SI.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "da-DK.json",
+          "km-KH.json",
+          "sl-SI.json"
+        ]
+      },
+      {
+        "id": 9,
+        "key": "imageExportDialog.stopPng.message",
+        "files": [
+          "da-DK.json",
+          "km-KH.json",
+          "sl-SI.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "decision": "HOLD",
+      "reason": "SonarQube unavailable"
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 9,
+    "time": "2026-12-22T17:57:26.997Z",
+    "files": [
+      "de-CH.json",
+      "ko-KR.json",
+      "sv-SE.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "de-CH.json",
+          "ko-KR.json",
+          "sv-SE.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "de-CH.json",
+          "ko-KR.json",
+          "sv-SE.json"
+        ]
+      },
+      {
+        "id": 9,
+        "key": "imageExportDialog.stopPng.message",
+        "files": [
+          "de-CH.json",
+          "ko-KR.json",
+          "sv-SE.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 10,
+    "time": "2026-12-22T18:17:41.715Z",
+    "files": [
+      "de-DE.json",
+      "ku-TR.json",
+      "ta-IN.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "de-DE.json",
+          "ku-TR.json",
+          "ta-IN.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "de-DE.json",
+          "ku-TR.json",
+          "ta-IN.json"
+        ]
+      },
+      {
+        "id": 29,
+        "key": "errors.saveLibraryError",
+        "files": [
+          "ku-TR.json",
+          "ta-IN.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 11,
+    "time": "2026-12-22T18:37:53.635Z",
+    "files": [
+      "el-GR.json",
+      "lt-LT.json",
+      "th-TH.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "el-GR.json",
+          "lt-LT.json",
+          "th-TH.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "el-GR.json",
+          "lt-LT.json",
+          "th-TH.json"
+        ]
+      },
+      {
+        "id": 9,
+        "key": "imageExportDialog.stopPng.message",
+        "files": [
+          "el-GR.json",
+          "lt-LT.json",
+          "th-TH.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 12,
+    "time": "2026-12-22T18:58:07.129Z",
+    "files": [
+      "es-ES.json",
+      "lv-LV.json",
+      "tr-TR.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "es-ES.json",
+          "lv-LV.json",
+          "tr-TR.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "es-ES.json",
+          "lv-LV.json",
+          "tr-TR.json"
+        ]
+      },
+      {
+        "id": 18,
+        "key": "imageExportDialog.largePng.overLimit",
+        "files": [
+          "es-ES.json",
+          "lv-LV.json",
+          "tr-TR.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 13,
+    "time": "2026-12-22T19:18:21.566Z",
+    "files": [
+      "eu-ES.json",
+      "mr-IN.json",
+      "uk-UA.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "eu-ES.json",
+          "mr-IN.json",
+          "uk-UA.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "eu-ES.json",
+          "mr-IN.json",
+          "uk-UA.json"
+        ]
+      },
+      {
+        "id": 2,
+        "key": "canvasError.pngTooLarge",
+        "files": [
+          "eu-ES.json",
+          "mr-IN.json",
+          "uk-UA.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 14,
+    "time": "2026-12-22T19:38:33.228Z",
+    "files": [
+      "fa-IR.json",
+      "my-MM.json",
+      "uz-UZ.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "fa-IR.json",
+          "my-MM.json",
+          "uz-UZ.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "fa-IR.json",
+          "my-MM.json",
+          "uz-UZ.json"
+        ]
+      },
+      {
+        "id": 2,
+        "key": "canvasError.pngTooLarge",
+        "files": [
+          "fa-IR.json",
+          "my-MM.json",
+          "uz-UZ.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 15,
+    "time": "2026-12-22T19:58:50.908Z",
+    "files": [
+      "fi-FI.json",
+      "nb-NO.json",
+      "vi-VN.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "fi-FI.json",
+          "nb-NO.json",
+          "vi-VN.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "fi-FI.json",
+          "nb-NO.json",
+          "vi-VN.json"
+        ]
+      },
+      {
+        "id": 2,
+        "key": "canvasError.pngTooLarge",
+        "files": [
+          "fi-FI.json",
+          "nb-NO.json",
+          "vi-VN.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 16,
+    "time": "2026-12-22T20:19:07.168Z",
+    "files": [
+      "fr-FR.json",
+      "nl-NL.json",
+      "zh-CN.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "fr-FR.json",
+          "nl-NL.json",
+          "zh-CN.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "fr-FR.json",
+          "nl-NL.json",
+          "zh-CN.json"
+        ]
+      },
+      {
+        "id": 18,
+        "key": "imageExportDialog.largePng.overLimit",
+        "files": [
+          "fr-FR.json",
+          "nl-NL.json",
+          "zh-CN.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 17,
+    "time": "2026-12-22T20:39:20.891Z",
+    "files": [
+      "gl-ES.json",
+      "nn-NO.json",
+      "zh-HK.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "gl-ES.json",
+          "nn-NO.json",
+          "zh-HK.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "gl-ES.json",
+          "nn-NO.json",
+          "zh-HK.json"
+        ]
+      },
+      {
+        "id": 29,
+        "key": "errors.saveLibraryError",
+        "files": [
+          "gl-ES.json",
+          "zh-HK.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 18,
+    "time": "2026-12-22T20:59:38.097Z",
+    "files": [
+      "he-IL.json",
+      "oc-FR.json",
+      "zh-TW.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "he-IL.json",
+          "oc-FR.json",
+          "zh-TW.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "he-IL.json",
+          "oc-FR.json",
+          "zh-TW.json"
+        ]
+      },
+      {
+        "id": 2,
+        "key": "canvasError.pngTooLarge",
+        "files": [
+          "he-IL.json",
+          "oc-FR.json",
+          "zh-TW.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  },
+  {
+    "round": 19,
+    "time": "2026-12-22T21:19:49.940Z",
+    "files": [
+      "hi-IN.json",
+      "pa-IN.json"
+    ],
+    "priorities": [
+      {
+        "id": 0,
+        "key": "errors.saveFileError",
+        "files": [
+          "hi-IN.json",
+          "pa-IN.json"
+        ]
+      },
+      {
+        "id": 1,
+        "key": "errors.exportFileChanged",
+        "files": [
+          "hi-IN.json",
+          "pa-IN.json"
+        ]
+      },
+      {
+        "id": 18,
+        "key": "imageExportDialog.largePng.overLimit",
+        "files": [
+          "hi-IN.json",
+          "pa-IN.json"
+        ]
+      }
+    ],
+    "status": "completed",
+    "gate": {
+      "project": "Nagaraj1399_MozhiShift",
+      "revision": "71ef8d57c500ee232b589a395f6c4d7b58962ae8",
+      "branch": "main",
+      "analysis": "de497694-15ee-4b5f-a27c-1ed987bfde17",
+      "analyzedAt": "2026-12-22T15:29:58+0000",
+      "status": "OK",
+      "decision": "PASS",
+      "failed": []
+    },
+    "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192"
+  }
+]

@@ -1,0 +1,5 @@
+{"mode":"live","kind":"workflow.checkpointed","time":"2026-12-22T15:35:01.033Z","superstep":0,"phase":"after_superstep","next":["triage"]}
+{"mode":"live","kind":"workflow.checkpointed","time":"2026-12-22T15:35:10.552Z","superstep":1,"phase":"after_superstep","next":["repair"]}
+{"mode":"live","kind":"resume","time":"2026-12-22T15:35:16.733Z"}
+{"mode":"live","kind":"workflow.checkpointed","time":"2026-12-22T15:35:23.329Z","superstep":2,"phase":"after_superstep","next":["final"]}
+{"mode":"live","kind":"validated","time":"2026-12-22T15:35:23.356Z","locales":56,"mismatches":7,"missing":2968,"empty":8628,"candidates":1,"human":6}
