@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "test": "node --test tests.mjs ops/gate.test.mjs ops/report.test.mjs",
+    "test": "node --test tests.mjs ops/gate.test.mjs ops/report.test.mjs ops/gate-pr.test.mjs ops/overlay.test.mjs",
+    "review": "node ops/release.mjs",
     "demo": "node cli.mjs offline",
     "live": "node cli.mjs live",
     "gate": "node ops/gate.mjs",
