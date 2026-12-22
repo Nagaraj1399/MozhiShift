@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.tirion/
+.tirion*
+omega-example.txt
+runs/
+*.tmp
+*.log
+.sonar/
+.scannerwork/
+coverage/
+BUILD_REQUEST.txt
