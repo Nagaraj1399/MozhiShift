@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {gateFor} from './gate.mjs';
+import {gateFor, gitPath} from './gate.mjs';
+
+test('Git uses fixed native paths',()=>{
+  assert.equal(gitPath('win32'),'C:/Program Files/Git/cmd/git.exe');
+  assert.equal(gitPath('linux'),'/usr/bin/git');
+  assert.equal(gitPath('darwin'),'/usr/bin/git');
+});
 const revision = 'a'.repeat(40);
 const probe = async (status, ignoredConditions = false) => gateFor('project',revision,async (api,query)=>{
   if (api === 'project_analyses/search') {

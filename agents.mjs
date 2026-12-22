@@ -10,10 +10,34 @@ const instructions = {
   repair: 'Return only a JSON array of {"id":integer,"from":unexpectedName,"to":requiredName} for every supplied case. Correct the actual multiset to expected by changing one variable.'
 };
 
+function lineOptions(line) {
+  const choices = new Set();
+  if (line.startsWith('- ') && line.slice(2).trim().startsWith('deny:')) choices.add('deny');
+  for (const part of line.split('[').slice(1)) {
+    const end = part.indexOf(']');
+    if (end < 0) continue;
+    for (const value of part.slice(0, end).split(',')) choices.add(value.trim());
+  }
+  if (line.split(' ').some(word => ['fail-on-ask', 'fail-on-ask:', 'fail-on-ask.', 'fail-on-ask,'].includes(word))) {
+    choices.add('fail-on-ask');
+  }
+  return choices;
+}
+
 export function permissionMode(help) {
-  const section = help.split('--prompt-permission-mode').at(1)?.split(/\n\s+--/)[0] ?? '';
-  if (/(?:\[|,)\s*deny\s*(?:,|\])|^\s*-\s+deny:/m.test(section)) return 'deny';
-  if (section.includes('fail-on-ask')) return 'fail-on-ask';
+  const flag = '--prompt-permission-mode';
+  const lines = help.split('\n').map(raw => raw.trim().replaceAll('\t', ' '));
+  const start = lines.findIndex(line => line === flag || line.startsWith(flag + ' '));
+  let fallback = false;
+  if (start < 0) throw Error('Missing permission flag');
+  lines[start] = lines[start].slice(flag.length).trim();
+  for (const line of lines.slice(start)) {
+    if (line.startsWith('--')) break;
+    const choices = lineOptions(line);
+    if (choices.has('deny')) return 'deny';
+    fallback ||= choices.has('fail-on-ask');
+  }
+  if (fallback) return 'fail-on-ask';
   throw Error('Cannot confirm unattended denial support');
 }
 

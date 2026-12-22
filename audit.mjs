@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { isDeepStrictEqual as equal } from 'node:util';
 
 const token = /\{\{([\w.-]+)\}\}/g;
-const names = text => Array.from(text.matchAll(token), m => m[1]).sort();
+const ordinal = (a, b) => Number(a > b) - Number(a < b);
+const names = text => Array.from(text.matchAll(token), m => m[1]).sort(ordinal);
 
 function flatten(value, path = [], map = new Map()) {
   if (value && typeof value === 'object') {
@@ -13,7 +14,7 @@ function flatten(value, path = [], map = new Map()) {
 }
 
 export async function audit(dir) {
-  const files = (await readdir(dir)).filter(f => f.endsWith('.json') && f !== 'en.json').sort();
+  const files = (await readdir(dir)).filter(f => f.endsWith('.json') && f !== 'en.json').sort(ordinal);
   const load = async file => flatten(JSON.parse(await readFile(join(dir, file), 'utf8')));
   const base = await load('en.json');
   const fallbacks = [], findings = [], extras = [];
@@ -42,7 +43,7 @@ export function rename({ expected, actual }) {
   const extra = actual.filter(n => !expected.includes(n));
   if (missing.length !== 1 || extra.length !== 1) return null;
   const [from] = extra, [to] = missing;
-  return equal(actual.map(n => n === from ? to : n).sort(), expected) ? { from, to } : null;
+  return equal(actual.map(n => n === from ? to : n).sort(ordinal), expected) ? { from, to } : null;
 }
 
 export function prove(finding, proposal) {

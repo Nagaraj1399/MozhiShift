@@ -1,13 +1,10 @@
-import { mkdir, readFile, writeFile, rename as move } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
+import { atomic, runDirectory } from './run-storage.mjs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { audit, prove, rename } from './audit.mjs';
 import { review, smokeDouble, tirion } from './agents.mjs';
 
-async function atomic(file, text) {
-  await writeFile(file + '.tmp', text, { flush: true });
-  await move(file + '.tmp', file);
-}
 async function load(file) {
   try { return JSON.parse(await readFile(file, 'utf8')); }
   catch (error) { if (error.code !== 'ENOENT') throw error; }
@@ -17,8 +14,7 @@ export async function runBatch({ dir = 'reference/locales', out = 'runs', mode, 
   if (!['offline', 'live'].includes(mode)) throw Error('Select offline or live');
   const data = await audit(dir);
   const batch = createHash('sha256').update(JSON.stringify([1, mode, data])).digest('hex');
-  const folder = join(out, mode, batch);
-  await mkdir(folder, { recursive: true });
+  const folder = await runDirectory(out, mode, batch);
   const file = name => join(folder, name);
   const done = await load(file('report.json'));
   if (done) return done;

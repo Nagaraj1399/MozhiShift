@@ -12,6 +12,10 @@ test('headless permission selection never defaults to approval', () => {
   assert.equal(permissionMode('--prompt-permission-mode [deny, fail-on-ask]'), 'deny');
   assert.equal(permissionMode('--prompt-permission-mode [allow-and-record, fail-on-ask]\n  --deny-tool'), 'fail-on-ask');
   assert.throws(() => permissionMode('--deny-tool *'));
+  assert.equal(permissionMode('  --prompt-permission-mode\t<MODE>\r\n - fail-on-ask: stop\r\n -   deny: refuse'), 'deny');
+  assert.equal(permissionMode('--prompt-permission-mode [ fail-on-ask , deny ]'), 'deny');
+  assert.throws(() => permissionMode('--prompt-permission-mode-extra [deny]'));
+  assert.throws(() => permissionMode('--prompt-permission-mode [deny-all, not-fail-on-ask]\n--other [deny]'));
   assert.equal(permissionMode('--prompt-permission-mode <MODE>\nConfigured deny rules remain denied. Use fail-on-ask.'), 'fail-on-ask');
 });
 
@@ -32,6 +36,19 @@ test('nested paths, occurrence counts, arbitrary keys and fallbacks', async t =>
   assert.deepEqual(result.findings.map(rename), [null, null]);
   assert.deepEqual(result.fallbacks.map(f => f.reason), ['empty', 'missing']);
   assert.equal(result.extras.length, 1);
+});
+
+test('files and placeholder names use case-sensitive ordinal order', async t => {
+  const dir = await temp(t);
+  for (const file of ['en', 'aa', 'ZZ']) {
+    const text = file === 'en' ? '{{a}}{{Z}}{{a}}' : '{{a}}{{b}}{{a}}';
+    await writeFile(join(dir, file + '.json'), JSON.stringify({ text }));
+  }
+  const { files, findings } = await audit(dir);
+  assert.deepEqual(files, ['ZZ.json', 'aa.json']);
+  assert.deepEqual(findings[0].expected, ['Z', 'a', 'a']);
+  assert.deepEqual(findings[0].actual, ['a', 'a', 'b']);
+  assert.deepEqual(rename(findings[0]), { from: 'b', to: 'Z' });
 });
 
 test('only an exact rename, no prose change or count redistribution', () => {
@@ -84,4 +101,26 @@ test('kill during repair, resume from disk, never repeat completed work', { time
   const log = await readFile(join(out, 'offline', report.batch, 'events.jsonl'), 'utf8');
   assert.ok(log.trim().split('\n').map(JSON.parse).some(e => e.kind === 'resume'));
   assert.ok(!log.includes('mix'));
+});
+
+test('restrict names and keep outputs inside runs', async t => {
+  const {runDirectory,runName,atomic}=await import('./run-storage.mjs');
+  const {realpath,symlink}=await import('node:fs/promises');
+  const parent=await temp(t);
+  const other=await temp(t);
+  for(const value of [undefined,'','..','aux','COM1','a/b','a\\b','bad:drive','a'.repeat(81)]) {
+    assert.throws(()=>runName(value));
+  }
+  await assert.rejects(runDirectory('reference'));
+  await assert.rejects(runDirectory('runs/../reference'));
+  const dir=await runDirectory(parent,'Night_1-a');
+  assert.equal(dir,join(await realpath(parent),'Night_1-a'));
+  const proof=join(dir,'proof.txt');
+  await atomic(proof,'first');
+  await atomic(proof,'second');
+  assert.equal(await readFile(proof,'utf8'),'second');
+  await assert.rejects(runDirectory(proof));
+  const link=join(parent,'link');
+  await symlink(await realpath(other),link,process.platform==='win32'?'junction':'dir');
+  await assert.rejects(runDirectory(link),/Unsafe output/);
 });

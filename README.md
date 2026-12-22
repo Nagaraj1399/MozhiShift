@@ -22,7 +22,7 @@ npm run gate
 npm run shift -- night-1
 ```
 
-Use a fresh shift name for a fresh run. Run one writer at a time, on an awake workstation. The long command performs 19 scheduled checks separated by 20 minutes, spanning at least six hours. It rechecks the pinned local catalogs for changes, reuses completed Omega batches, reads SonarQube Cloud and works through different locale groups. A third Omega agent uses Tirion to prioritize untranslated errors and actions for human review. It receives constrained key labels and counts. See `runs/shifts/night-1/morning.html`, `shift.jsonl`, `priorities.json` and the per-batch live subdirectory. A model failure is recorded. A stopped shift can resume using the same name, with interruptions disclosed. Keep the six-hour evidence run uninterrupted and perform the crash demo separately. Never start two processes with the same shift name.
+Use a fresh shift name for a fresh run. The gate reads Git from C:/Program Files/Git/cmd/git.exe on Windows and /usr/bin/git on Linux or macOS. Run one writer at a time, on an awake workstation. The long command performs 19 scheduled checks separated by 20 minutes, spanning at least six hours. It rechecks the pinned local catalogs for changes, reuses completed Omega batches, reads SonarQube Cloud and works through different locale groups. A third Omega agent uses Tirion to prioritize untranslated errors and actions for human review. It receives constrained key labels and counts. See `runs/shifts/night-1/morning.html`, `shift.jsonl`, `priorities.json` and the per-batch live subdirectory. A model failure is recorded. A stopped shift can resume using the same name, with interruptions disclosed. Keep the six-hour evidence run uninterrupted and perform the crash demo separately. Never start two processes with the same shift name.
 
 ### Quality controls
 
@@ -63,7 +63,7 @@ Each directory needs `en.json` with string leaves; other `.json` files are trans
 
 ## Outputs and recovery
 
-Use one writer per batch and a trusted output root outside the catalogs. Under `<out>/<mode>/<audit-hash>/`:
+Use one writer per batch. Choose an output directory inside the project runs folder. Each subfolder name must contain 1–80 ASCII letters, digits, underscores or hyphens. Linked directories are refused. Under `<out>/<mode>/<audit-hash>/`:
 
 - `report.json` is the completion marker and renderer input: `summary`, `files`, `keys`, `fallbacks`, `extras`, `findings` and `patches`. Treat every catalog-derived field as untrusted text; escape it in HTML.
 - `patches.json` contains review candidates with file, path, before/after strings, sentinel values and both renders. For example, Spanish `chat.errors.promptTooLong` leaves `{{mix}}` unresolved before repair and renders `4096` after substituting `{{max}}`.

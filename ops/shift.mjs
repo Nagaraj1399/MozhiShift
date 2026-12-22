@@ -1,4 +1,5 @@
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
+import { atomic, runDirectory, runName } from '../run-storage.mjs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { join } from 'node:path';
 import { runBatch } from '../batch.mjs';
@@ -6,17 +7,14 @@ import { mainGate } from './gate.mjs';
 import { render } from './report.mjs';
 import { shortlist, prioritize } from './prioritize.mjs';
 
-const name = process.argv[2];
-if (!/^[a-z0-9_-]{1,50}$/i.test(name || '')) throw Error('Supply a unique shift name, e.g. night-1');
-const folder = join('runs','shifts',name);
-await mkdir(folder,{recursive:true});
+const name = runName(process.argv[2]);
+const folder = await runDirectory('runs','shifts',name);
 const file = part => join(folder,part);
 const now = () => new Date().toISOString();
 const interval = 20 * 60 * 1000;
 const rounds = 19;
 async function save(part,text) {
-  await writeFile(file(part+'.tmp'),text,{flush:true});
-  await rename(file(part+'.tmp'),file(part));
+  await atomic(file(part),text);
 }
 async function readState() {
   try { return JSON.parse(await readFile(file('state.json'),'utf8')); }

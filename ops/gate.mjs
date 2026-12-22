@@ -32,8 +32,10 @@ export async function gateFor(project, revision, read = sonar) {
   }
 }
 
+export const gitPath = platform => platform === 'win32' ? 'C:/Program Files/Git/cmd/git.exe' : '/usr/bin/git';
+
 export async function mainGate() {
-  const revision = execFileSync('git', ['rev-parse','HEAD'], {encoding:'utf8'}).trim();
+  const revision = execFileSync(gitPath(process.platform), ['rev-parse','HEAD'], {encoding:'utf8'}).trim();
   const project = process.env.SONAR_PROJECT_KEY || 'Nagaraj1399_MozhiShift';
   return gateFor(project, revision);
 }
