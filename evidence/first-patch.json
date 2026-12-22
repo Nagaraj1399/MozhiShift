@@ -1,0 +1,22 @@
+{
+  "batch": "9a36c7309867b7e5ef798313f2f416d706ddad8457800722ec3c7fcb2f5dc192",
+  "mode": "live",
+  "patches": [
+    {
+      "id": 0,
+      "file": "es-ES.json",
+      "path": [
+        "chat",
+        "errors",
+        "promptTooLong"
+      ],
+      "before": "El mensaje es demasiado largo (máximo {{mix}} caracteres)",
+      "after": "El mensaje es demasiado largo (máximo {{max}} caracteres)",
+      "values": {
+        "max": 4096
+      },
+      "renderedBefore": "El mensaje es demasiado largo (máximo {{mix}} caracteres)",
+      "renderedAfter": "El mensaje es demasiado largo (máximo 4096 caracteres)"
+    }
+  ]
+}

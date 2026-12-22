@@ -1,0 +1,72 @@
+# MozhiShift
+
+**Find lost variables in translated software before the next release.** A Spanish message should show a character limit. Instead it displays `{{mix}}`. The original English catalog asks for `{{max}}`. MozhiShift reproduces the mismatch, proposes a single variable substitution and proves the new message displays **4096** with a sample input.
+
+[Source and license](reference/README.md) · [Live proposal](evidence/first-patch.json) · [Short live run](evidence/first-run.jsonl) · [Tirion build excerpt](evidence/tirion-build-excerpt.txt)
+
+| Pinned input | Outcome of the first live batch |
+|---|---|
+| 694 English keys × 56 other locales | 38,864 comparisons |
+| 7 variable mismatches in nonempty messages | 1 verified Spanish proposal, 6 Sinhala messages for human review |
+| 2,968 missing and 8,628 blank entries | Tracked as English fallbacks, separate from mismatches |
+
+No upstream writes or merges. The checked-in evidence covers one short live batch. A qualifying overnight run needs separate timestamped evidence.
+
+## Run from a clean checkout
+
+Install Node.js 22.18+ and run `npm ci`. Run `npm test` and `npm run demo` without credentials. For live operation, install [Tirion](https://github.com/tirioncode/tirion), complete `tirion auth login --setup` and check `tirion doctor`. Model usage counts against your provider plan. Set TIRION_BIN if the executable is outside PATH. The examples use PowerShell.
+
+```powershell
+npm run live
+npm run gate
+npm run shift -- night-1
+```
+
+Use a fresh shift name for a fresh run. Run one writer at a time, on an awake workstation. The long command performs 19 scheduled checks separated by 20 minutes, spanning at least six hours. It rechecks the pinned local catalogs for changes, reuses completed Omega batches, reads SonarQube Cloud and works through different locale groups. A third Omega agent uses Tirion to prioritize untranslated errors and actions for human review. It receives constrained key labels and counts. See `runs/shifts/night-1/morning.html`, `shift.jsonl`, `priorities.json` and the per-batch live subdirectory. A model failure is recorded. A stopped shift can resume using the same name, with interruptions disclosed. Keep the six-hour evidence run uninterrupted and perform the crash demo separately. Never start two processes with the same shift name.
+
+### Quality controls
+
+`npm run gate` reads the latest main analysis using SONAR_PROJECT_KEY (default Nagaraj1399_MozhiShift). Use SONAR_TOKEN only as a private process environment variable if needed. Missing analysis, wrong revision, ignored conditions, unavailable API and non-OK status hold approval. This check concerns the project commit only. A candidate for another repository needs its own tests and gate on that revision. The agent never publishes a patch automatically. Import the GitHub project into SonarQube Cloud, enable analysis and keep the event quality gate unchanged.
+
+### Reproduce recovery
+
+Run `node --test --test-name-pattern="kill during repair" tests.mjs` to kill a real worker during an offline test and verify the completed step is skipped. For a live demonstration use `node cli.mjs live reference/locales runs/crash-proof`. Once the events file shows repair is next, interrupt the process and rerun the same command. Inspect events.jsonl for resume and the absence of repeated completed triage. Use a new output directory if the original job already finished.
+
+### Authorship
+
+Built for [Night Shift](https://www.wemakedevs.org/hackathons/nightshift). Sonar Tirion was the primary coding agent. It wrote the catalog auditor, Omega agent bridge, workflow checkpoints, CLI, recovery worker, core tests and technical notes. Codex assisted research, fixtures, troubleshooting, the scheduled editor, gate integration, report presentation, extra tests, packaging and verification. The implementation follows the [Omega checkpoint recipe](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow). Excalidraw dictionaries retain their own MIT license. The repository has no employment data, keys or local model sessions.
+
+## Technical notes
+
+
+Read-only runtime-variable audit for the pinned Excalidraw MIT catalogs or a trusted directory of UTF-8 JSON catalogs. Run from the repository root with Node 22.18+ and the locked npm dependencies (Omega Core 1.9.0).
+
+```powershell
+npm test
+npm run demo
+npm run demo -- .\my-locales .\runs\smoke
+```
+
+Demo and tests use a deterministic **offline test double**, not AI evidence. The tests kill a real child during repair and verify that the next process resumes without calling triage again. These two commands do not start the scheduler.
+
+## Batch interface
+
+```js
+import { runBatch } from './batch.mjs';
+const report = await runBatch({ mode: 'offline', dir: 'reference/locales', out: 'runs' });
+console.log(report.summary);
+```
+
+Specify `offline` for smoke tests or `live` for real review. For live use only, configure a trusted native Tirion executable on PATH or set `TIRION_BIN` to its absolute executable path (not a shell command). `node cli.mjs live .\my-locales .\runs` can incur model charges. Tirion must advertise `deny` or `fail-on-ask` for `--prompt-permission-mode` in `--help`. The bridge runs without a shell, requests manual access, denies `*` tools, sends JSON on stdin, discards stderr and enforces a 90-second process deadline. Unsupported flags, malformed replies and unsafe proposals fail closed, never switching to the double. The two repair roles receive numeric finding IDs and variable-name arrays only.
+
+Each directory needs `en.json` with string leaves; other `.json` files are translations. Paths are arrays so literal dots in keys remain distinct. Tokens are case-sensitive `{{name}}` with ASCII word characters, dots or hyphens. Sorted arrays retain duplicates. Missing and null/blank translations are separate fallback reasons. Only one unexpected singleton replacing one absent singleton is eligible. Omega triage selects IDs; validated facts for those IDs feed Omega repair. The validator accepts exact rename directives only, constructs the replacement locally and checks occurrence counts and numeric rendering. Missing variables and ambiguous cases stay with humans. Batches with no eligible change skip inference.
+
+## Outputs and recovery
+
+Use one writer per batch and a trusted output root outside the catalogs. Under `<out>/<mode>/<audit-hash>/`:
+
+- `report.json` is the completion marker and renderer input: `summary`, `files`, `keys`, `fallbacks`, `extras`, `findings` and `patches`. Treat every catalog-derived field as untrusted text; escape it in HTML.
+- `patches.json` contains review candidates with file, path, before/after strings, sentinel values and both renders. For example, Spanish `chat.errors.promptTooLong` leaves `{{mix}}` unresolved before repair and renders `4096` after substituting `{{max}}`.
+- `checkpoint.json` stores the last replayable Omega boundary and sanitized event history. `events.jsonl` projects that history without prompts or translations. Writes use flushed temporary files and awaited same-directory renames.
+
+Repeat the same invocation after interruption. Completed audit results are reused; otherwise `runner.resume` continues from the saved superstep. An interrupted, not-yet-checkpointed model request may run again. Use a different output root for an independent run. A watcher should serialize calls, consume only completed reports, and treat rejection (CLI exit 1) as an incomplete audit, not a clean gate. Findings themselves do not set a failing exit code.

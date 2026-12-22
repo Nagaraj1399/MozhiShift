@@ -1,0 +1,21 @@
+{
+  "scripts": {
+    "test": "node --test tests.mjs ops/gate.test.mjs ops/report.test.mjs",
+    "demo": "node cli.mjs offline",
+    "live": "node cli.mjs live",
+    "gate": "node ops/gate.mjs",
+    "shift": "node ops/shift.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  },
+  "name": "mozhishift",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

@@ -12,3 +12,4 @@ runs/
 .scannerwork/
 coverage/
 BUILD_REQUEST.txt
+.agents/
