@@ -70,3 +70,7 @@ Use one writer per batch and a trusted output root outside the catalogs. Under `
 - `checkpoint.json` stores the last replayable Omega boundary and sanitized event history. `events.jsonl` projects that history without prompts or translations. Writes use flushed temporary files and awaited same-directory renames.
 
 Repeat the same invocation after interruption. Completed audit results are reused; otherwise `runner.resume` continues from the saved superstep. An interrupted, not-yet-checkpointed model request may run again. Use a different output root for an independent run. A watcher should serialize calls, consume only completed reports, and treat rejection (CLI exit 1) as an incomplete audit, not a clean gate. Findings themselves do not set a failing exit code.
+
+### Live recovery evidence
+
+[Recorded Omega events](evidence/live-recovery.jsonl) show triage, repair, resume, final and validation in a separate live test. Run `node ops/live-restart.mjs` from the repository root with a configured Tirion CLI to reproduce it. The harness kills only its own Node workflow child after the triage checkpoint, relaunches the workflow and checks the step counts. A model request already in flight may finish or be retried. This short test is independent of overnight evidence.
