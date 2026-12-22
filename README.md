@@ -4,6 +4,8 @@
 
 [Source and license](reference/README.md) · [Live proposal](evidence/first-patch.json) · [Short live run](evidence/first-run.jsonl) · [Tirion build excerpt](evidence/tirion-build-excerpt.txt)
 
+**Try the repair.** Compare the [original Spanish entry](reference/locales/es-ES.json#L723) with [the one-key overlay](reviewed/es-ES.json). Run `node --test ops/overlay.test.mjs` after installing dependencies. The test verifies the number and every surrounding character. The pinned catalogs stay unchanged.
+
 | Pinned input | Outcome of the first live batch |
 |---|---|
 | 694 English keys × 56 other locales | 38,864 comparisons |
@@ -25,6 +27,20 @@ The SonarQube check returned HOLD twice. Round 1 received HTTP 404 and round 8 c
 1. **Trace one repair.** Follow the [Tirion bridge](agents.mjs) from [Omega's workflow](batch.mjs) to the [rendered example](evidence/dec22-live/patches.json). The repair agent proposes a variable rename. Local validation rejects changes to the surrounding words.
 2. **Interrupt the job.** After setup, run `node ops/live-restart.mjs`. Look for the checkpoint with `next: ["repair"]`, then a resume event and validation. The [demo events](evidence/dec22-live/demo-recovery.jsonl) show one transition to repair. The harness uses its own directory.
 3. **Check the revision.** Run `npm run gate` on the latest main checkout. The [gate check](ops/gate.mjs) returns a nonzero exit code when the analysis is missing, stale or failing. This check covers MozhiShift. Applying a proposed translation to another project requires review and checks in that project.
+
+## From proposal to pull request
+
+After the overnight run, a [separate live Omega job](evidence/overlay-run.jsonl) reproduced the repair through Tirion. The overlay is a small, reviewable example for this repository. It contains only the Spanish message. All six Sinhala cases stay with a translator.
+
+For an open MozhiShift PR, use a trusted checkout of the exact reviewed commit. Authenticate GitHub CLI and Tirion first. The release command reads GitHub with the Windows default GitHub CLI installation or `/usr/bin/gh` on Linux.
+
+```sh
+npm run review -- PR_NUMBER HEAD_SHA MAIN_SHA
+```
+
+Replace the arguments with the PR number and full 40-character commit IDs. The command checks the official SonarQube Cloud GitHub App, repository, PR number, project, check status and head SHA. It runs the tests, then asks Omega to send the source mismatch through Tirion triage and repair again. The resulting message must match the overlay exactly. The command checks the PR and the same analysis once more before it returns a receipt.
+
+The default command does not publish anything. An authorized maintainer can append `--merge` for a reviewed PR. GitHub receives the tested head SHA as a merge condition. Missing evidence, a changed head, a draft or a failed check stops this command. This is a local release command, not a repository-wide branch protection rule. It does not grant access to Excalidraw.
 
 ## Run from a clean checkout
 
@@ -48,7 +64,7 @@ Run `node --test --test-name-pattern="kill during repair" tests.mjs` to kill a r
 
 ### Authorship
 
-Built for [Night Shift](https://www.wemakedevs.org/hackathons/nightshift). Sonar Tirion was the primary coding agent. It wrote the catalog auditor, Omega agent bridge, workflow checkpoints, CLI, recovery worker, core tests and technical notes. Codex assisted research, fixtures, troubleshooting, the scheduled editor, gate integration, report presentation, extra tests, packaging and verification. The implementation follows the [Omega checkpoint recipe](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow). Excalidraw dictionaries retain their own MIT license. The repository has no employment data, keys or local model sessions.
+Built for [Night Shift](https://www.wemakedevs.org/hackathons/nightshift). Sonar Tirion was the primary coding agent. It wrote the catalog auditor, Omega agent bridge, workflow checkpoints, CLI, recovery worker, core tests, technical notes and the [PR decision logic](ops/gate-pr.mjs) with its tests. Codex assisted research, fixtures, troubleshooting, the scheduled editor, gate integration, release command, report presentation, extra tests, packaging and verification. The implementation follows the [Omega checkpoint recipe](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow). Excalidraw dictionaries retain their own MIT license. The repository has no employment data, keys or local model sessions.
 
 ## Technical notes
 
