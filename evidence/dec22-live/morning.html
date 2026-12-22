@@ -1,29 +1,34 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'sha256-gdLPooO5vyNQ17VvM+hXNr6iTMoK7TF2E39tH9fx7gI='">
   <title>MozhiShift · Morning report</title><style>
   *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#172f32;font:16px/1.55 system-ui,sans-serif}
-  main,header{max-width:970px;margin:auto;padding:28px 30px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  main,header,.lead{max-width:970px;margin:auto;padding:28px 30px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
   .top{background:#103338;color:white}b{font-size:21px}i{color:#acf3bf;font-style:normal}h1,h2,h3,p{margin:0 0 12px}h1{font:normal clamp(40px,6vw,72px)/1.06 Georgia,serif;letter-spacing:-2px;margin:12px 0 20px}h2{margin-top:30px;font-size:22px}
-  label,small{font:600 12px/1.6 Consolas,monospace;letter-spacing:1px;text-transform:uppercase;overflow-wrap:anywhere}
+  small{font:600 12px/1.6 Consolas,monospace;letter-spacing:1px;text-transform:uppercase;overflow-wrap:anywhere}
   section,.split{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
   section{border-block:1px solid #486b69;padding:20px 0;margin:28px 0 6px}strong{display:block;font:500 32px/1.3 system-ui}
   article,details{background:white;border:1px solid #dedfd7;border-radius:12px;padding:17px 20px;margin:8px 0;overflow-wrap:anywhere}
   .split{grid-template-columns:1fr 1fr;margin:16px 0}.split div{background:#fff1de;padding:16px;border-radius:8px}.split .fixed{background:#d9f5e6}
   .split p{margin:8px 0;font-size:19px}span{font-size:14px;color:#455f60}summary{cursor:pointer;font-weight:600}
   code{color:#015745;background:#e7f5f0;padding:3px 6px;border-radius:4px}table{border-collapse:collapse;width:100%;text-align:left}td,th{border-bottom:1px solid #dadfdc;padding:6px}footer{padding-top:26px;overflow-wrap:anywhere}
-  @media(max-width:600px){section{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}main,header{padding:20px}article,details{padding:14px}}
+  @media(max-width:600px){section{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}main,header,.lead{padding:20px}article,details{padding:14px}}
   </style><body><div class="top"><header><b><i>மொ</i> &nbsp; MozhiShift</b><small>Live · Omega + Tirion</small></header>
-  <main><small>Morning report &nbsp; / &nbsp; 2026-12-22T21:19:49.940Z</small><h1>What got lost<br>in translation?</h1>
-  <p>7 messages differ from their English variable contract. No changes were merged.</p>
-  <section><div><strong>56</strong>Locales</div><div><strong>38,864</strong>Key checks</div><div><strong>1</strong>Verified proposals</div><div><strong>6</strong>For review</div></section></main></div>
-  <main><small>SonarQube · main · PASS</small><p>OK · 71ef8d57c5 · Candidate patches require their own checks.</p>
-  <article><small>es-ES / chat.errors.promptTooLong</small><h3>One token changed</h3>
-    <div class="split"><div><label>Original render</label><p dir="auto">El mensaje es demasiado largo (máximo {{mix}} caracteres)</p></div>
-    <div class="fixed"><label>Verified render</label><p dir="auto">El mensaje es demasiado largo (máximo 4096 caracteres)</p></div></div>
+  <div class="lead"><small>Morning report &nbsp; / &nbsp; 2026-12-22T21:19:49.940Z</small><h1>What got lost<br>in translation?</h1>
+  <p>Seven translations lost or renamed a variable. One repair is ready for review. Nothing was merged.</p>
+  <section><div><strong>56</strong>Locales</div><div><strong>38,864</strong>Key checks</div><div><strong>1</strong>Verified proposal</div><div><strong>6</strong>For review</div></section></div></div>
+  <main><small>22–23 December 2026 · 6 h 05 min · 19 handoffs · 0 restarts</small>
+  <h2>Start with the Spanish character limit</h2>
+  <p>Review the one-word fix below. Then ask a Sinhala translator where each missing value belongs. Guessing could change the meaning of six messages.</p>
+  <details><summary>17 checks passed · 2 on hold · Final check passed</summary>
+  <p>Round 1 returned HTTP 404. In round 8, MozhiShift could not reach SonarQube. It withheld approval both times. The next check after each hold passed. The editor finished all 19 handoffs.</p>
+  <small>SonarQube · main · final check of the shift</small><p>OK · 71ef8d57c5 · Candidate patches require their own checks.</p></details>
+  <article><small>es-ES / chat.errors.promptTooLong</small><h3>One variable changed</h3>
+    <div class="split"><div><small>Original render</small><p dir="auto">El mensaje es demasiado largo (máximo {{mix}} caracteres)</p></div>
+    <div class="fixed"><small>Verified render</small><p dir="auto">El mensaje es demasiado largo (máximo 4096 caracteres)</p></div></div>
     <code>mix → max</code>
     <span> &nbsp; Same words, same punctuation. Only the variable changed.</span></article>
   <h2>Translator review · 6</h2><details><summary>si-LK / alerts.confirmAddLibrary</summary><p dir="auto">පුස්තකාලයට එක් කිරීම තහවුරු කරන්න</p><code>Expected · numShapes &nbsp; Received · none</code><p>Ask a translator to check the wording and the position of each value.</p></details><details><summary>si-LK / alerts.removeItemsFromsLibrary</summary><p dir="auto">පුස්තකාලයෙන් අයිතම ඉවත් කරන්න</p><code>Expected · count &nbsp; Received · none</code><p>Ask a translator to check the wording and the position of each value.</p></details><details><summary>si-LK / errors.fileTooBig</summary><p dir="auto">ගොනුව ඉතා විශාලයි</p><code>Expected · maxSize &nbsp; Received · none</code><p>Ask a translator to check the wording and the position of each value.</p></details><details><summary>si-LK / errorSplash.trackedToSentry</summary><p dir="auto">Sentry වෙත ලුහුබඳින ලදි</p><code>Expected · eventId &nbsp; Received · none</code><p>Ask a translator to check the wording and the position of each value.</p></details><details><summary>si-LK / publishSuccessDialog.content</summary><p dir="auto">ප්‍රකාශන සාර්ථකත්ව අන්තර්ගතය</p><code>Expected · authorName &nbsp; Received · none</code><p>Ask a translator to check the wording and the position of each value.</p></details><details><summary>si-LK / toast.copyToClipboardAsPng</summary><p dir="auto">PNG ලෙස ක්ලිප්බෝඩ් එකට පිටපත් කරන ලදි</p><code>Expected · exportColorScheme, exportSelection &nbsp; Received · none</code><p>Ask a translator to check the wording and the position of each value.</p></details>
-  <h2>Editor handoff</h2><details><summary>Round 1 · ar-SA.json / hu-HU.json / pl-PL.json</summary>
+  <h2>Editor handoff</h2><p>Each round reviewed a different set of locales. Expand a round to see the messages the editor prioritized for translation.</p><details><summary>Round 1 · ar-SA.json / hu-HU.json / pl-PL.json</summary>
     <p>2026-12-22T15:15:24.511Z · completed</p><ol><li>errors.saveFileError · ar-SA.json, hu-HU.json, pl-PL.json</li><li>errors.exportFileChanged · ar-SA.json, hu-HU.json, pl-PL.json</li><li>imageExportDialog.stopPng.message · ar-SA.json, hu-HU.json, pl-PL.json</li></ol></details><details><summary>Round 2 · az-AZ.json / id-ID.json / pt-BR.json</summary>
     <p>2026-12-22T15:35:34.494Z · completed</p><ol><li>errors.saveFileError · az-AZ.json, id-ID.json, pt-BR.json</li><li>errors.exportFileChanged · az-AZ.json, id-ID.json, pt-BR.json</li><li>imageExportDialog.largePng.overLimit · az-AZ.json, id-ID.json, pt-BR.json</li></ol></details><details><summary>Round 3 · bg-BG.json / it-IT.json / pt-PT.json</summary>
     <p>2026-12-22T15:55:45.080Z · completed</p><ol><li>errors.saveFileError · bg-BG.json, it-IT.json, pt-PT.json</li><li>errors.exportFileChanged · bg-BG.json, it-IT.json, pt-PT.json</li><li>imageExportDialog.stopPng.message · bg-BG.json, it-IT.json, pt-PT.json</li></ol></details><details><summary>Round 4 · bn-BD.json / ja-JP.json / ro-RO.json</summary>

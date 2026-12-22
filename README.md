@@ -20,6 +20,12 @@ The input catalogs stayed unchanged. Omega reused the [validated batch](evidence
 
 The SonarQube check returned HOLD twice. Round 1 received HTTP 404 and round 8 could not reach the service. The remaining 17 checks passed, including the final one. The [current main analysis](https://sonarcloud.io/project/overview?id=Nagaraj1399_MozhiShift) can change after subsequent commits. The log preserves the exact revisions checked during the shift.
 
+## Verify the handoff
+
+1. **Trace one repair.** Follow the [Tirion bridge](agents.mjs) from [Omega's workflow](batch.mjs) to the [rendered example](evidence/dec22-live/patches.json). The repair agent proposes a variable rename. Local validation rejects changes to the surrounding words.
+2. **Interrupt the job.** After setup, run `node ops/live-restart.mjs`. Look for the checkpoint with `next: ["repair"]`, then a resume event and validation. The [demo events](evidence/dec22-live/demo-recovery.jsonl) show one transition to repair. The harness uses its own directory.
+3. **Check the revision.** Run `npm run gate` on the latest main checkout. The [gate check](ops/gate.mjs) returns a nonzero exit code when the analysis is missing, stale or failing. This check covers MozhiShift. Applying a proposed translation to another project requires review and checks in that project.
+
 ## Run from a clean checkout
 
 Install Node.js 22.18+ and run `npm ci`. Run `npm test` and `npm run demo` without credentials. For live operation, install [Tirion](https://github.com/tirioncode/tirion), complete `tirion auth login --setup` and check `tirion doctor`. Model usage counts against your provider plan. Set TIRION_BIN if the executable is outside PATH. The examples use PowerShell.

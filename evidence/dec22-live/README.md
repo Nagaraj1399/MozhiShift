@@ -2,7 +2,7 @@
 
 The shift ran from **22 Dec 20:44:49** to **23 Dec 02:49:50 IST** in 2026. It lasted 6:05:00 (21,900 seconds) with 19 scheduled checks, zero restarts and 0 editor failures.
 
-The [full timestamped log](shift.jsonl) uses UTC. Each audit records the revision, SonarQube decision and locale group. The first check returned HOLD while SonarQube was unavailable. The second returned PASS. Rounds on hold were 1, 8. The last decision was **PASS**.
+The [full timestamped log](shift.jsonl) uses UTC. Each audit records the revision, SonarQube decision and locale group. Round 1 returned HTTP 404 and round 8 could not reach SonarQube. Both checks recorded HOLD. The other 17 checks passed, including the last one.
 
 Omega recorded [the live agent checkpoints](events.jsonl) and [one verified proposal](patches.json). Later checks reused the completed batch for the unchanged inputs. Each round gave the editor a different group of locales. The [editor handoffs](priorities.json) cover 56 locales in total. Download [the morning report](morning.html) and open it locally to expand the review items.
 
@@ -33,3 +33,7 @@ All times below use UTC. HOLD means the check withheld approval. The reason colu
 | 17 | 20:39:20 | gl-ES, nn-NO, zh-HK | PASS |  | completed |
 | 18 | 20:59:38 | he-IL, oc-FR, zh-TW | PASS |  | completed |
 | 19 | 21:19:49 | hi-IN, pa-IN | PASS |  | completed |
+
+## About the published report
+
+The downloadable report includes a post-run summary of the two holds and the next steps for reviewers. Its static stylesheet is restricted by a content hash. The timestamps, findings, handoffs and raw event logs are unchanged. The SonarQube status in the report belongs to the last check during the shift. See the repository README for the current main analysis.
